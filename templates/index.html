@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f8f5">
+  <title>ScholarMatch — Find funding for your future</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" data-view="home" aria-label="ScholarMatch home">
+      <span class="brand-mark">S</span> Scholar<span class="brand-accent">Match</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#home" data-view="home" class="nav-link active">Home</a>
+      <a href="#find" data-view="find" class="nav-link">Find scholarships</a>
+      <a href="#tracker" data-view="tracker" class="nav-link">My tracker</a>
+    </nav>
+    <div class="header-actions">
+      <button id="theme" class="icon-button" title="Toggle theme" aria-label="Toggle theme">◐</button>
+      <button id="account-nav" class="button button-dark">Student login</button>
+      <button id="signout" class="button button-outline" hidden>Sign out</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="home-page" class="page home-page">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> Your next opportunity starts here</span>
+          <h1>Make your ambition<br> <span>more affordable.</span></h1>
+          <p>ScholarMatch helps students discover scholarships and education schemes that fit their goals, keep applications organized, and remember important deadlines.</p>
+          <div class="hero-actions">
+            <button class="button button-primary" data-view="find">Find my scholarships <span aria-hidden="true">→</span></button>
+            <button class="text-button" data-view="home" data-scroll="how-it-works">How it works <span aria-hidden="true">↓</span></button>
+          </div>
+          <div class="hero-proof"><span class="proof-icon">✳</span><span><b>{{ total }} opportunities</b><br>Central, state, private & welfare schemes</span></div>
+        </div>
+        <div class="hero-art" aria-label="Scholarship planner illustration">
+          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+          <div class="art-spark spark-one">✦</div><div class="art-spark spark-two">✳</div>
+          <div class="art-card art-main">
+            <div class="art-card-top"><span class="art-icon">✦</span><span class="art-label">YOUR NEXT STEP</span><span class="art-more">•••</span></div>
+            <span class="art-kicker">SCHOLARSHIP MATCH</span>
+            <strong>Opportunity<br>is within reach.</strong>
+            <div class="art-progress"><span></span></div>
+            <div class="art-footer"><span>Keep moving forward</span><span>↗</span></div>
+          </div>
+          <div class="art-note"><span class="note-check">✓</span><span><b>Stay on track</b><small>Your goals, all in one place</small></span></div>
+          <div class="art-stamp">YOUR<br>FUTURE<br>FUNDED</div>
+        </div>
+      </div>
+
+      <div class="trust-strip">
+        <span>ONE PLACE FOR YOUR EDUCATION FUNDING JOURNEY</span>
+        <div><i>✳</i> Scholarships</div><div><i>◈</i> Government schemes</div><div><i>◎</i> Student tools</div>
+      </div>
+
+      <section id="how-it-works" class="intro-section">
+        <div class="section-heading">
+          <span class="eyebrow">A clearer path forward</span>
+          <h2>Less searching.<br><span>More possibilities.</span></h2>
+        </div>
+        <p class="intro-copy">Finding financial support shouldn't feel like another full-time job. ScholarMatch brings useful opportunities and simple planning tools together, so you can focus on what comes next.</p>
+      </section>
+      <div class="feature-grid">
+        <article class="feature-card"><span class="feature-number">01</span><span class="feature-icon lavender">⌕</span><h3>Find your fit</h3><p>Check opportunities against your study level, marks, location, and eligibility details.</p><button class="feature-link" data-view="find">Explore scholarships <span>→</span></button></article>
+        <article class="feature-card"><span class="feature-number">02</span><span class="feature-icon peach">♡</span><h3>Save for later</h3><p>Keep promising scholarships together in a personal student tracker when you sign in.</p><button class="feature-link" data-view="tracker">Open my tracker <span>→</span></button></article>
+        <article class="feature-card"><span class="feature-number">03</span><span class="feature-icon mint">◷</span><h3>Keep deadlines close</h3><p>Add application dates, track what you have applied for, and get reminders while the site is open.</p><button class="feature-link" data-view="tracker">Plan an application <span>→</span></button></article>
+      </div>
+      <section class="home-cta"><div><span class="eyebrow">Your future is worth the effort</span><h2>Start with one good match.</h2><p>Build your shortlist and take the next step with confidence.</p></div><button class="button button-light" data-view="find">Check eligibility <span>→</span></button></section>
+      <p class="disclaimer">Scholarship details and eligibility are indicative. Always confirm current requirements and deadlines with the official provider.</p>
+    </section>
+
+    <section id="find-page" class="page content-page" hidden>
+      <div class="page-heading"><span class="eyebrow">Make it personal</span><h1>Find your <span>scholarships.</span></h1><p>Tell us a little about your studies and we'll check the opportunities that may fit.</p></div>
+      <form id="f" class="card profile-form">
+        <label>Education level<select name="level">{% for k,v in levels.items() %}<option value="{{k}}">{{v}}</option>{% endfor %}</select></label>
+        <label>Category<select name="category"><option value="GEN">General</option><option>EWS</option><option>OBC</option><option>SC</option><option>ST</option></select></label>
+        <label>Annual family income (₹)<input type="number" name="income" min="0" value="200000" required></label>
+        <label>Last exam marks (%)<input type="number" name="pct" min="0" max="100" step="0.1" value="70" required></label>
+        <label>Gender<select name="gender"><option>Female</option><option>Male</option><option>Other</option></select></label>
+        <label>State of domicile<select name="state">{% for s in states %}<option>{{s}}</option>{% endfor %}</select></label>
+        <div class="checks"><label><input type="checkbox" name="disability"> Disability (40%+)</label><label><input type="checkbox" name="minority"> Minority community</label><label><input type="checkbox" name="defence"> Ward of ex-serviceman</label></div>
+        <button class="button button-primary form-submit">Check my eligibility <span>→</span></button>
+      </form>
+      <section id="res" hidden>
+        <div class="stats" id="stats"></div>
+        <div class="bar card"><input id="q" placeholder="Search scholarships…"><select id="kind"><option value="">All types</option><option>Central</option><option>State</option><option>Private</option><option>Scheme</option></select><select id="sort"><option value="score">Best match</option><option value="name">A–Z</option></select><button id="savedOnly" class="button button-outline">☆ Saved only</button><button id="csv" class="button button-outline">↓ CSV</button><button class="button button-outline" onclick="print()">Print</button></div>
+        <div class="tabs" id="tabs"></div>
+        <div id="list"></div>
+        <div class="card docs"><h3>Documents to keep ready</h3><ul id="docs"></ul></div>
+      </section>
+    </section>
+
+    <section id="auth-page" class="page auth-page" hidden>
+      <div class="auth-aside"><span class="eyebrow">A little more organized</span><h1>Your goals,<br><span>all in one place.</span></h1><p>Sign in to save scholarships, track applications, and keep deadlines on your radar.</p><div class="auth-aside-note"><span>✦</span><span>Every big achievement starts with a next step.</span></div></div>
+      <div class="auth-card card">
+        <span class="eyebrow" id="auth-eyebrow">WELCOME BACK</span><h2 id="auth-title">Student login</h2><p id="auth-subtitle">Sign in to continue to your scholarship tracker.</p>
+        <form id="auth-form">
+          <label>Email address<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+          <label>Password<input name="password" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters" required></label>
+          <div id="auth-error" class="form-message" role="alert" hidden></div>
+          <button id="auth-submit" class="button button-primary form-submit">Sign in <span>→</span></button>
+        </form>
+        <p class="auth-switch"><span id="auth-switch-copy">New to ScholarMatch?</span> <button id="auth-mode" class="inline-button">Create an account</button></p>
+      </div>
+    </section>
+
+    <section id="tracker-page" class="page content-page" hidden>
+      <div class="page-heading tracker-heading"><div><span class="eyebrow">Your personal shortlist</span><h1>My <span>tracker.</span></h1><p>Keep your scholarship plans and important application dates together.</p></div><button id="notification-button" class="button button-dark">◷ Turn on reminders</button></div>
+      <div id="tracker-message" class="tracker-message" hidden></div>
+      <div id="tracker-list" class="tracker-list"></div>
+      <div id="tracker-empty" class="empty-state card" hidden><span class="empty-icon">♡</span><h2>Your shortlist starts here</h2><p>Find a scholarship and save it to keep its details and deadline in your tracker.</p><button class="button button-primary" data-view="find">Find scholarships <span>→</span></button></div>
+      <p class="disclaimer">Browser reminders work while ScholarMatch is open and notification permission is enabled. Deadlines should be verified with the scholarship provider.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand" href="#home" data-view="home"><span class="brand-mark">S</span> Scholar<span class="brand-accent">Match</span></a><span>Find support. Stay focused. Keep moving forward.</span></footer>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
