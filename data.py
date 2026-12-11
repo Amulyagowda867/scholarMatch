@@ -1,0 +1,55 @@
+LEVELS = {"c1-8": "Class 1-8", "c9-10": "Class 9-10", "c11-12": "Class 11-12", "dip": "Diploma", "ug": "Undergraduate", "pg": "Postgraduate", "phd": "PhD / Research"}
+STATES = ["Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chhattisgarh","Delhi","Goa","Gujarat","Haryana","Himachal Pradesh","Jammu and Kashmir","Jharkhand","Karnataka","Kerala","Ladakh","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal","Other UT"]
+
+def S(n, p, k, a, lv, cat="ALL", inc=0, g="ALL", st="ALL", pct=0, dis=False, mino=False, defn=False, nsp=False):
+    return dict(name=n, provider=p, kind=k, amount=a, levels=lv.split(), cats=cat.split(), income=inc, gender=g,
+                state=st, min_pct=pct, disability=dis, minority=mino, defence=defn, nsp=nsp)
+
+# NOTE: amounts/limits are indicative. Always verify on the official portal before applying.
+SCHOLARSHIPS = [
+ S("Post Matric Scholarship for SC Students","Ministry of Social Justice","Central","Full fee + maintenance allowance","c11-12 dip ug pg phd","SC",250000,nsp=True),
+ S("Pre Matric Scholarship for SC Students","Ministry of Social Justice","Central","Up to ₹2,250/yr + allowances","c9-10","SC",250000,nsp=True),
+ S("Post Matric Scholarship for ST Students","Ministry of Tribal Affairs","Central","Tuition fee + maintenance","c11-12 dip ug pg phd","ST",250000,nsp=True),
+ S("Pre Matric Scholarship for ST Students","Ministry of Tribal Affairs","Central","Annual allowance + books grant","c9-10","ST",250000,nsp=True),
+ S("PM YASASVI (OBC / EBC / DNT)","Ministry of Social Justice","Central","₹75,000–₹1,25,000/yr","c9-10 c11-12","OBC",250000,nsp=True),
+ S("Post Matric Scholarship for Minorities","Ministry of Minority Affairs","Central","Up to ₹10,000/yr + fees","c11-12 dip ug pg",inc=200000,pct=50,mino=True,nsp=True),
+ S("Pre Matric Scholarship for Minorities","Ministry of Minority Affairs","Central","Up to ₹10,700/yr","c1-8 c9-10",inc=100000,pct=50,mino=True,nsp=True),
+ S("Merit-cum-Means Scholarship for Minorities","Ministry of Minority Affairs","Central","Up to ₹30,000/yr","dip ug pg",inc=250000,pct=50,mino=True,nsp=True),
+ S("Central Sector Scholarship (CSSS)","Dept. of Higher Education","Central","₹12,000–₹20,000/yr","ug pg",inc=450000,pct=80,nsp=True),
+ S("National Means-cum-Merit Scholarship (NMMSS)","Dept. of School Education","Central","₹12,000/yr","c9-10 c11-12",inc=350000,pct=55,nsp=True),
+ S("AICTE Pragati Scholarship (Girls)","AICTE","Central","₹50,000/yr","dip ug",inc=800000,g="Female",nsp=True),
+ S("AICTE Saksham Scholarship (Differently-abled)","AICTE","Central","₹50,000/yr","dip ug",inc=800000,dis=True,nsp=True),
+ S("Post Matric Scholarship for Students with Disabilities","Dept. of Empowerment of PwD","Central","Fees + maintenance","c11-12 dip ug pg",inc=250000,dis=True,nsp=True),
+ S("Top Class Education for SC Students","Ministry of Social Justice","Central","Full tuition + allowances","ug pg","SC",800000,nsp=True),
+ S("National Fellowship for SC Students","Ministry of Social Justice / UGC","Central","₹37,000–₹42,000/month","phd","SC"),
+ S("Maulana Azad National Fellowship (Minorities)","UGC","Central","₹31,000–₹35,000/month","phd",mino=True),
+ S("PM Scholarship Scheme (Wards of Ex-Servicemen)","Kendriya Sainik Board","Central","₹30,000–₹36,000/yr","dip ug pg",pct=60,defn=True),
+ S("Swami Vivekananda Single Girl Child Fellowship","UGC","Central","₹31,000/month","phd",g="Female"),
+ S("Ishan Uday (North Eastern Region)","UGC","Central","₹5,400–₹7,800/month","ug",inc=450000,st="Arunachal Pradesh|Assam|Manipur|Meghalaya|Mizoram|Nagaland|Sikkim|Tripura"),
+ S("INSPIRE SHE (Science)","Dept. of Science & Technology","Central","₹80,000/yr","ug pg",pct=90),
+ S("PMSSS for J&K and Ladakh","AICTE","Central","Fees + ₹1–1.25L allowance","ug",inc=800000,st="Jammu and Kashmir|Ladakh"),
+ S("Vidyasiri (Food & Accommodation)","Govt. of Karnataka","State","₹1,500/month","dip ug pg","SC ST OBC",250000,st="Karnataka"),
+ S("Swami Vivekananda Merit-cum-Means (SVMCM)","Govt. of West Bengal","State","₹12,000–₹60,000/yr","c11-12 ug pg",inc=250000,st="West Bengal",pct=60),
+ S("Kanyashree Prakalpa","Govt. of West Bengal","State","₹1,000/yr + ₹25,000 one-time","c9-10 c11-12 ug",inc=120000,g="Female",st="West Bengal"),
+ S("Pudhumai Penn Scheme","Govt. of Tamil Nadu","State","₹1,000/month","dip ug",g="Female",st="Tamil Nadu"),
+ S("Rajarshi Shahu Maharaj Shikshan Shulkh Shishyavrutti","Govt. of Maharashtra","State","50–100% tuition fee reimbursement","dip ug pg",inc=800000,st="Maharashtra",pct=50),
+ S("Mukhyamantri Kanya Utthan Yojana","Govt. of Bihar","State","Up to ₹50,000 one-time","c11-12 ug",g="Female",st="Bihar"),
+ S("MYSY – Mukhyamantri Yuva Swavalamban Yojana","Govt. of Gujarat","State","Up to ₹2 lakh tuition support","dip ug pg",inc=600000,st="Gujarat",pct=80),
+ S("Post Matric Scholarship (Uttar Pradesh)","Govt. of Uttar Pradesh","State","Fee reimbursement + maintenance","c11-12 dip ug pg","SC ST OBC",250000,st="Uttar Pradesh"),
+ S("Post Matric Scholarship for SC (Punjab)","Govt. of Punjab","State","Fee + maintenance","c11-12 dip ug pg","SC",250000,st="Punjab"),
+ S("HDFC Bank Parivartan ECSS","HDFC Bank Parivartan","Private","Up to ₹75,000/yr","c1-8 c9-10 c11-12 dip ug pg",inc=250000,pct=55),
+ S("Reliance Foundation UG Scholarships","Reliance Foundation","Private","Up to ₹2,00,000","ug",inc=1500000,pct=60),
+ S("Tata Capital Pankh Scholarship","Tata Capital","Private","Up to 80% of fees","c1-8 c9-10 c11-12 ug",inc=400000,pct=60),
+ S("Kotak Kanya Scholarship","Kotak Education Foundation","Private","₹1,50,000/yr","ug",inc=600000,g="Female",pct=85),
+ S("LIC Golden Jubilee Scholarship","LIC of India","Private","₹20,000/yr","c11-12 dip ug",inc=250000,pct=60),
+ S("Vidyadhan Scholarship","Sarojini Damodaran Foundation","Private","₹10,000–₹75,000/yr","c11-12 ug",inc=200000,pct=75),
+ S("ONGC Foundation Scholarship","ONGC Foundation","Private","₹48,000/yr","ug pg",inc=450000,pct=60),
+ S("Aditya Birla Scholarship","Aditya Birla Group","Private","₹1,00,000–₹1,75,000/yr","ug pg",pct=80),
+ S("Santoor Women's Scholarship","Wipro Consumer Care","Private","₹24,000/yr","ug",g="Female"),
+ S("Central Scheme for Interest Subsidy (CSIS)","Ministry of Education","Scheme","Interest subsidy on education loan","ug pg",inc=450000),
+ S("PM-Vidyalaxmi Education Loan","Dept. of Higher Education","Scheme","Collateral-free loan with interest subsidy","ug pg",inc=800000),
+ S("Sukanya Samriddhi Yojana","Dept. of Posts","Scheme","High-interest savings for a girl child","c1-8",g="Female"),
+ S("RTE 25% Reserved Seats","Ministry of Education","Scheme","Free education in private schools","c1-8","SC ST OBC EWS"),
+ S("PM POSHAN (Mid-Day Meal)","Ministry of Education","Scheme","Free cooked meal at school","c1-8"),
+]
+for i, s in enumerate(SCHOLARSHIPS): s["id"] = i
